@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle to square · Polygon dissections</title>
+<style>:root{--fg:#1b1b1b;--muted:#6b6b6b;--line:#e6e6e6;--bg:#fdfdfc}
+@media (prefers-color-scheme: dark){:root{--fg:#e8e8e6;--muted:#9a9a97;--line:#2c2c2b;--bg:#151515}}
+body{margin:0 auto;max-width:980px;padding:2.5rem 1.25rem 3rem;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:1.4rem;font-weight:600;margin:.2rem 0 .3rem} h2{font-size:1.05rem;font-weight:600;margin:2rem 0 .3rem} p{color:var(--muted);max-width:46rem;margin:.2rem 0 .7rem}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px} a:hover{text-decoration-color:currentColor} .back{font-size:.9rem}
+svg{background:#fff;border:1px solid var(--line);border-radius:6px;max-width:100%;height:auto}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start} .bar{display:flex;gap:.8rem;align-items:center;max-width:460px;margin-top:.5rem} input[type=range]{flex:1}
+button{font:inherit;padding:.2rem .9rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);cursor:pointer}</style></head><body>
+<p class="back"><a href="./">Polygon dissections</a> · <a href="3-4.pdf">PDF</a></p>
+<h1>Triangle to square: 4 pieces, none turned over</h1>
+<p>Method TT2, from <a href="https://www.gavin-theobald.uk/HTML/Index.html">Gavin Theobald</a>.</p>
+<h2>1. The triangle strip (3b)</h2><p>The shape, cut if needed, repeated along a band. Red dots: the centres about which every second element is turned half a circle.</p><svg viewBox="0 0 440 100" width="440" height="100" stroke-linejoin="round">
+<polygon points="9.25,90.37 56.08,9.25 102.91,90.37" fill="#e07a5f" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="56.08,9.25 149.75,9.25 102.91,90.37" fill="#81b29a" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="102.91,90.37 149.75,9.25 196.58,90.37" fill="#f2cc8f" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="149.75,9.25 243.42,9.25 196.58,90.37" fill="#3d85c6" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="196.58,90.37 243.42,9.25 290.25,90.37" fill="#b07cc6" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="243.42,9.25 337.09,9.25 290.25,90.37" fill="#e6a0c4" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="290.25,90.37 337.09,9.25 383.92,90.37" fill="#6cc5c0" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="337.09,9.25 430.75,9.25 383.92,90.37" fill="#c9a66b" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<circle cx="32.66" cy="49.81" r="4" fill="#d00"/>
+<circle cx="79.5" cy="49.81" r="4" fill="#d00"/>
+<circle cx="126.33" cy="49.81" r="4" fill="#d00"/>
+<circle cx="173.17" cy="49.81" r="4" fill="#d00"/>
+<circle cx="220.0" cy="49.81" r="4" fill="#d00"/>
+<circle cx="266.83" cy="49.81" r="4" fill="#d00"/>
+<circle cx="313.67" cy="49.81" r="4" fill="#d00"/>
+<circle cx="360.5" cy="49.81" r="4" fill="#d00"/>
+</svg>
+<h2>2. The square strip (4)</h2><p></p><svg viewBox="0 0 440 133" width="440" height="133" stroke-linejoin="round">
+<polygon points="15.35,117.67 15.35,15.35 117.67,15.35 117.67,117.67" fill="#e07a5f" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="117.67,117.67 117.67,15.35 220.0,15.35 220.0,117.67" fill="#81b29a" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="220.0,117.67 220.0,15.35 322.33,15.35 322.33,117.67" fill="#f2cc8f" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<polygon points="322.33,117.67 322.33,15.35 424.65,15.35 424.65,117.67" fill="#3d85c6" fill-opacity=".55" stroke="#333" stroke-width="1"/>
+<circle cx="15.35" cy="66.51" r="4" fill="#d00"/>
+<circle cx="117.67" cy="66.51" r="4" fill="#d00"/>
+<circle cx="220.0" cy="66.51" r="4" fill="#d00"/>
+<circle cx="322.33" cy="66.51" r="4" fill="#d00"/>
+</svg>
+<h2>3. The overlay</h2><p>The square strip (blue) crosses the triangle strip (red) at the angle that makes the yellow overlap twice the area of one shape. Each strip's edges pass through the other strip's dots.</p><svg viewBox="0 0 440 274" width="440" height="274" stroke-linejoin="round">
+<polygon points="367.08,72.92 220.67,200.87 72.92,200.87 219.33,72.92" fill="#ffe9a8" stroke="none"/>
+<polygon points="35.31,200.87 14.58,200.87 14.58,164.96" fill="none" stroke="#c33" stroke-width="1.3"/>
+<polygon points="109.19,72.92 35.31,200.87 14.58,164.96 14.58,72.92" fill="none" stroke="#c33" stroke-width="1.3"/>
+<polygon points="109.19,72.92 183.06,200.87 35.31,200.87" fill="none" stroke="#c33" stroke-width="1.3"/>
+<polygon points="256.94,72.92 183.06,200.87 109.19,72.92" fill="none" stroke="#c33" stroke-width="1.3"/>
+<polygon points="256.94,72.92 330.81,200.87 183.06,200.87" fill="none" stroke="#c33" stroke-width="1.3"/>
+<polygon points="404.69,72.92 330.81,200.87 256.94,72.92" fill="none" stroke="#c33" stroke-width="1.3"/>
+<polygon points="404.69,72.92 425.42,108.83 425.42,200.87 330.81,200.87" fill="none" stroke="#c33" stroke-width="1.3"/>
+<polygon points="425.42,72.92 425.42,108.83 404.69,72.92" fill="none" stroke="#c33" stroke-width="1.3"/>
+<polygon points="41.6,228.24 68.65,259.21 14.58,259.21 14.58,251.85" fill="none" stroke="#33c" stroke-width="1.3"/>
+<polygon points="114.8,164.27 178.78,237.48 153.91,259.21 68.65,259.21 41.6,228.24" fill="none" stroke="#33c" stroke-width="1.3"/>
+<polygon points="188.01,100.29 251.99,173.5 178.78,237.48 114.8,164.27" fill="none" stroke="#33c" stroke-width="1.3"/>
+<polygon points="261.22,36.31 325.2,109.52 251.99,173.5 188.01,100.29" fill="none" stroke="#33c" stroke-width="1.3"/>
+<polygon points="286.09,14.58 371.35,14.58 398.4,45.55 325.2,109.52 261.22,36.31" fill="none" stroke="#33c" stroke-width="1.3"/>
+<polygon points="398.4,45.55 371.35,14.58 425.42,14.58 425.42,21.94" fill="none" stroke="#33c" stroke-width="1.3"/>
+<circle cx="72.25" cy="136.89" r="4" fill="#c33"/>
+<circle cx="146.13" cy="136.89" r="4" fill="#c33"/>
+<circle cx="220.0" cy="136.89" r="4" fill="#c33"/>
+<circle cx="293.87" cy="136.89" r="4" fill="#c33"/>
+<circle cx="146.79" cy="200.87" r="4" fill="#33c"/>
+<circle cx="367.75" cy="136.89" r="4" fill="#c33"/>
+<circle cx="220.0" cy="136.89" r="4" fill="#33c"/>
+<circle cx="293.21" cy="72.92" r="4" fill="#33c"/>
+</svg>
+<h2>4. The cuts</h2><p>Both strips' lines cut the overlap into 8 faces. They come in pairs, a half turn apart, so half of them are kept; same colour, same piece.</p><svg viewBox="0 0 440 214" width="440" height="214" stroke-linejoin="round">
+<polygon points="19.85,193.97 76.85,144.16 120.38,193.97" fill="#e07a5f" stroke="#fff" stroke-width="1.5"/>
+<polygon points="120.38,193.97 76.85,144.16 119.47,106.91 169.73,193.97" fill="#81b29a" stroke="#fff" stroke-width="1.5"/>
+<polygon points="169.73,193.97 119.47,106.91 176.47,57.1 220.0,106.91" fill="#f2cc8f" stroke="#fff" stroke-width="1.5"/>
+<polygon points="220.0,106.91 176.47,57.1 219.09,19.85 270.27,19.85" fill="#3d85c6" stroke="#fff" stroke-width="1.5"/>
+<polygon points="220.91,193.97 169.73,193.97 220.0,106.91 263.53,156.72" fill="#3d85c6" stroke="#fff" stroke-width="1.5"/>
+<polygon points="320.53,106.91 304.99,120.48 263.53,156.72 220.0,106.91 270.27,19.85" fill="#f2cc8f" stroke="#fff" stroke-width="1.5"/>
+<polygon points="320.53,106.91 270.27,19.85 319.62,19.85 363.15,69.66" fill="#81b29a" stroke="#fff" stroke-width="1.5"/>
+<polygon points="363.15,69.66 319.62,19.85 420.15,19.85" fill="#e07a5f" stroke="#fff" stroke-width="1.5"/>
+</svg>
+<h2>5. The dissection</h2><div class="row"><svg viewBox="0 0 440 391" width="440" height="391" stroke-linejoin="round">
+<polygon points="129.79,354.5 233.96,263.46 313.52,354.5" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="233.96,263.46 311.86,195.38 403.73,354.5 313.52,354.5" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="128.14,195.38 220.0,36.27 311.86,195.38 207.69,286.42" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="36.27,354.5 128.14,195.38 207.69,286.42 129.79,354.5" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" width="440" height="440" stroke-linejoin="round">
+<polygon points="195.58,50.77 389.23,50.77 389.23,220.0" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="244.42,389.23 294.15,136.91 389.23,220.0 389.23,389.23" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,389.23 50.77,220.0 294.15,136.91 244.42,389.23" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,220.0 50.77,50.77 195.58,50.77 294.15,136.91" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+</svg></div>
+<h2>6. Animated</h2>
+<svg id="an" viewBox="-1.6 -1.6 3.2 3.2" width="460" height="460"><g id="g" stroke="#fff" stroke-width=".015" stroke-linejoin="round" transform="scale(1,-1)"></g></svg>
+<div class="bar"><button id="play">Pause</button><input id="t" type="range" min="0" max="1000" value="0" aria-label="Position"></div>
+<script>
+const P=[{"pts": [[-0.39688, -0.1255], [0.03393, 0.251], [0.36295, -0.1255]], "a": [0.02382, -0.31319], "b": [0.30928, 0.33333], "th": -0.7182088345165755, "flip": false, "col": "#e07a5f"}, {"pts": [[-0.34212, 0.09871], [-0.01995, 0.38025], [0.35997, -0.27778], [-0.0131, -0.27778]], "a": [0.39987, -0.16091], "b": [0.30735, -0.20055], "th": 2.423383819073218, "flip": false, "col": "#81b29a"}, {"pts": [[-0.37374, -0.09385], [0.00617, 0.56419], [0.38609, -0.09385], [-0.04472, -0.47034]], "a": [-0.00617, 0.31319], "b": [-0.15682, -0.17527], "th": -0.7182088345165755, "flip": false, "col": "#f2cc8f"}, {"pts": [[-0.36348, -0.2622], [0.01644, 0.39583], [0.34545, 0.01934], [0.02329, -0.2622]], "a": [-0.39635, -0.17649], "b": [-0.22715, 0.28724], "th": 2.423383819073218, "flip": false, "col": "#3d85c6"}],g=document.getElementById("g"),NS="http://www.w3.org/2000/svg";
+const els=P.map(p=>{const e=document.createElementNS(NS,"polygon");e.setAttribute("points",p.pts.map(q=>q.join(",")).join(" "));e.setAttribute("fill",p.col);g.appendChild(e);return e;});
+const ease=s=>s<.5?4*s*s*s:1-(-2*s+2)**3/2,cl=s=>Math.min(1,Math.max(0,s));
+function draw(u){P.forEach((p,k)=>{const s=ease(cl(u*1.5-.5*k/Math.max(1,P.length-1)));
+let d=p.th;const th=s*d*180/Math.PI,x=p.a[0]+s*(p.b[0]-p.a[0]),y=p.a[1]+s*(p.b[1]-p.a[1]),f=p.flip?Math.cos(Math.PI*s):1;
+els[k].setAttribute("transform",`translate(${x} ${y}) rotate(${th}) scale(1 ${f})`);});}
+const sl=document.getElementById("t"),bt=document.getElementById("play");let on=!matchMedia("(prefers-reduced-motion: reduce)").matches,t0=performance.now(),off=0;const C=9000;
+const ph=ms=>{const c=(ms%C)/C;return c<.12?0:c<.45?(c-.12)/.33:c<.62?1:c<.95?1-(c-.62)/.33:0;};
+function tick(n){if(on){const u=ph(n-t0+off);draw(u);sl.value=u*1000;}requestAnimationFrame(tick);}
+sl.oninput=()=>{on=false;bt.textContent="Play";draw(sl.value/1000);};
+bt.onclick=()=>{on=!on;bt.textContent=on?"Pause":"Play";if(on){off=.12*C+sl.value/1000*.33*C;t0=performance.now();}};
+bt.textContent=on?"Pause":"Play";draw(0);requestAnimationFrame(tick);
+</script></body></html>
