@@ -1,6 +1,6 @@
 # Polygon dissections
 
-My reconstructions of Gavin Theobald's dissections: cut one regular polygon into pieces that rearrange into another.
+Dissections built with Gavin Theobald's methods: cut one regular polygon into pieces that rearrange into another.
 
 Site: https://jonathangun.github.io/polygon-dissections/
 
