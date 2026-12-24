@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexagon to 9 triangles · Polygon dissections</title>
+<style>:root{--fg:#1b1b1b;--muted:#6b6b6b;--line:#e6e6e6;--bg:#fdfdfc}
+@media (prefers-color-scheme: dark){:root{--fg:#e8e8e6;--muted:#9a9a97;--line:#2c2c2b;--bg:#151515}}
+body{margin:0 auto;max-width:980px;padding:2.5rem 1.25rem 3rem;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:1.4rem;font-weight:600;margin:.2rem 0 .3rem} h2{font-size:1.05rem;font-weight:600;margin:2rem 0 .3rem} p{color:var(--muted);max-width:46rem;margin:.2rem 0 .7rem}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px} a:hover{text-decoration-color:currentColor} .back{font-size:.9rem}
+svg{background:#fff;border:1px solid var(--line);border-radius:6px;max-width:100%;height:auto}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start} .bar{display:flex;gap:.8rem;align-items:center;max-width:460px;margin-top:.5rem} input[type=range]{flex:1}
+button{font:inherit;padding:.2rem .9rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);cursor:pointer}</style></head><body>
+<p class="back"><a href="./">Polygon dissections</a> · <a href="6-9t.pdf">PDF</a></p>
+<h1>Hexagon to 9 triangles: 19 pieces, none turned over</h1>
+<p>Built with the methods of <a href="https://www.gavin-theobald.uk/HTML/Index.html">Gavin Theobald</a>.</p>
+<h2>1. The whole triangles</h2><p>4 of the 9 small triangles come out whole (grey). The other 5 are cut from the rest (yellow), in 15 pieces. What is left of the hexagon tiles the plane by half turns; a strip of that tiling, crossed with a strip of nine small triangles, cuts it.</p><svg viewBox="0 0 440 393" width="440" height="393" stroke-linejoin="round">
+<polygon points="80.87,262.14 142.19,255.79 124.78,294.72 87.13,272.98" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="142.67,42.83 220.0,42.83 190.47,108.86 185.69,102.26" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="67.79,153.03 120.88,61.09 153.44,57.72 94.39,189.77" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="120.88,61.09 131.42,42.83 142.67,42.83 153.44,57.72" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="42.83,196.26 67.79,153.03 117.08,221.1 142.19,255.79 80.87,262.14" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="87.13,272.98 104.0,282.72 93.39,283.82" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="93.39,283.82 104.0,282.72 158.54,314.21 142.67,349.69 131.42,349.69" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="142.67,349.69 158.54,314.21 180.86,327.09 220.0,349.69" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="179.22,306.94 323.11,292.05 297.33,349.69 220.0,349.69 203.12,339.95" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="297.33,349.69 323.11,292.05 333.54,306.46 308.58,349.69" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="190.47,108.86 220.0,42.83 297.33,42.83 334.36,93.98" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="275.3,226.03 334.36,93.98 352.87,119.55 397.17,196.26 386.63,214.51" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="275.3,226.03 386.63,214.51 333.54,306.46" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="297.33,42.83 308.58,42.83 352.87,119.55" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="124.78,294.72 142.19,255.79 203.12,339.95" fill="#ffe9a8" stroke="#c9a227" stroke-width="1"/>
+<polygon points="94.39,189.77 238.28,174.89 179.22,306.94" fill="#d9d9d9" stroke="#fff" stroke-width="2"/>
+<polygon points="94.39,189.77 153.44,57.72 238.28,174.89" fill="#d9d9d9" stroke="#fff" stroke-width="2"/>
+<polygon points="179.22,306.94 238.28,174.89 323.11,292.05" fill="#d9d9d9" stroke="#fff" stroke-width="2"/>
+<polygon points="190.47,108.86 334.36,93.98 275.3,226.03" fill="#d9d9d9" stroke="#fff" stroke-width="2"/>
+</svg>
+<h2>2. The dissection</h2><div class="row"><svg viewBox="0 0 440 393" width="440" height="393" stroke-linejoin="round">
+<polygon points="80.87,262.14 142.19,255.79 124.78,294.72 87.13,272.98" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="142.67,42.83 220.0,42.83 190.47,108.86 185.69,102.26" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="94.39,189.77 238.28,174.89 179.22,306.94" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="94.39,189.77 153.44,57.72 238.28,174.89" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="67.79,153.03 120.88,61.09 153.44,57.72 94.39,189.77" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="120.88,61.09 131.42,42.83 142.67,42.83 153.44,57.72" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 67.79,153.03 117.08,221.1 142.19,255.79 80.87,262.14" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="87.13,272.98 104.0,282.72 93.39,283.82" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="93.39,283.82 104.0,282.72 158.54,314.21 142.67,349.69 131.42,349.69" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="142.67,349.69 158.54,314.21 180.86,327.09 220.0,349.69" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+<polygon points="179.22,306.94 238.28,174.89 323.11,292.05" fill="#8fa3d9" stroke="#fff" stroke-width="2"/>
+<polygon points="179.22,306.94 323.11,292.05 297.33,349.69 220.0,349.69 203.12,339.95" fill="#c4c4c4" stroke="#fff" stroke-width="2"/>
+<polygon points="297.33,349.69 323.11,292.05 333.54,306.46 308.58,349.69" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="190.47,108.86 220.0,42.83 297.33,42.83 334.36,93.98" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="190.47,108.86 334.36,93.98 275.3,226.03" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="275.3,226.03 334.36,93.98 352.87,119.55 397.17,196.26 386.63,214.51" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="275.3,226.03 386.63,214.51 333.54,306.46" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="297.33,42.83 308.58,42.83 352.87,119.55" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="124.78,294.72 142.19,255.79 203.12,339.95" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 560 222" width="560" height="222" stroke-linejoin="round">
+<polygon points="48.07,54.85 65.64,24.41 77.79,45.46 55.17,55.58" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="381.95,197.64 407.79,161.94 428.4,197.64 423.76,197.64" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="345.96,95.82 387.18,24.41 428.4,95.82" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="453.14,95.82 494.36,24.41 535.59,95.82" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="56.31,142.4 65.64,126.24 106.86,197.64 81.01,197.64" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="131.6,197.64 140.92,181.48 145.83,192.44 142.07,197.64" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="24.41,95.82 41.98,65.38 85.11,69.84 96.72,95.82 48.82,95.82" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="45.03,60.11 48.07,54.85 55.17,55.58" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="41.98,65.38 45.03,60.11 77.79,45.46 88.87,64.65 85.11,69.84" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="164.96,91.28 190.81,55.58 201.89,74.77 188.48,80.76" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+<polygon points="238.78,95.82 280.0,24.41 321.22,95.82" fill="#8fa3d9" stroke="#fff" stroke-width="2"/>
+<polygon points="131.6,95.82 172.82,24.41 190.81,55.58 164.96,91.28 154.83,95.82" fill="#c4c4c4" stroke="#fff" stroke-width="2"/>
+<polygon points="85.11,69.84 88.87,64.65 106.86,95.82 96.72,95.82" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="345.96,197.64 387.18,126.24 407.79,161.94 381.95,197.64" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="238.78,197.64 280.0,126.24 321.22,197.64" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="140.92,181.48 172.82,126.24 214.04,197.64 196.05,197.64 145.83,192.44" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="24.41,197.64 56.31,142.4 81.01,197.64" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="142.07,197.64 145.83,192.44 196.05,197.64" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="154.83,95.82 201.89,74.77 214.04,95.82" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+</svg></div>
+<h2>3. Animated</h2>
+<svg id="an" viewBox="-1.670 -0.705 3.341 1.343" width="560" height="460"><g id="g" stroke="#fff" stroke-width=".012" stroke-linejoin="round" transform="scale(1,-1)"></g></svg>
+<div class="bar"><button id="play">Pause</button><input id="t" type="range" min="0" max="1000" value="0" aria-label="Position"></div>
+<script>
+const P=[{"pts": [[-0.11598, 0.03277], [0.09877, 0.05498], [0.03781, -0.08133], [-0.09406, -0.0052]], "a": [-0.37124, -0.26345], "b": [-1.33043, 0.49301], "th": 0.9441331108822666, "flip": false, "col": "#e07a5f"}, {"pts": [[-0.14607, 0.07707], [0.12473, 0.07707], [0.02133, -0.15414], [0.00459, -0.13102]], "a": [-0.12473, 0.46021], "b": [0.77444, -0.38591], "th": 0.9441331108822666, "flip": false, "col": "#81b29a"}, {"pts": [[-0.26698, 0.1194], [0.23689, 0.17151], [0.03009, -0.29091]], "a": [-0.17289, -0.09665], "b": [0.65852, 0.3128], "th": 0.9441331108822666, "flip": false, "col": "#f2cc8f"}, {"pts": [[-0.23689, -0.17151], [-0.03009, 0.29091], [0.26698, -0.1194]], "a": [-0.20298, 0.19426], "b": [1.31705, 0.3128], "th": -2.1974595427075267, "flip": false, "col": "#3d85c6"}, {"pts": [[-0.14127, -0.11816], [0.04463, 0.20384], [0.15867, 0.21563], [-0.04814, -0.24679]], "a": [-0.39173, 0.26954], "b": [-1.23544, -0.27531], "th": 0.9441331108822666, "flip": false, "col": "#b07cc6"}, {"pts": [[-0.05617, -0.03015], [-0.01928, 0.03376], [0.02013, 0.03376], [0.05786, -0.01835]], "a": [-0.29093, 0.50352], "b": [-0.86301, -0.42293], "th": -2.1974595427075267, "flip": false, "col": "#e6a0c4"}, {"pts": [[-0.1516, 0.07321], [-0.0642, 0.22459], [0.10838, -0.01377], [0.19633, -0.13525], [-0.01842, -0.15746]], "a": [-0.4688, -0.07321], "b": [-1.34564, 0.24628], "th": -2.1974595427075267, "flip": false, "col": "#6cc5c0"}, {"pts": [[-0.02701, 0.02403], [0.03209, -0.01009], [-0.00509, -0.01394]], "a": [-0.4383, -0.29267], "b": [-1.41669, 0.40599], "th": -2.1974595427075267, "flip": false, "col": "#c9a66b"}, {"pts": [[-0.12308, 0.11233], [-0.0859, 0.11618], [0.10507, 0.00592], [0.0495, -0.11834], [0.0101, -0.11834]], "a": [-0.3203, -0.41894], "b": [-1.29921, 0.38736], "th": 0.9441331108822667, "flip": false, "col": "#9aa86c"}, {"pts": [[-0.10879, -0.04142], [-0.05322, 0.08284], [0.02493, 0.03772], [0.16201, -0.04142]], "a": [-0.16201, -0.49586], "b": [-0.57822, 0.30136], "th": -2.1974595427075267, "flip": false, "col": "#d98b8b"}, {"pts": [[-0.23689, -0.17151], [-0.03009, 0.29091], [0.26698, -0.1194]], "a": [0.09409, -0.21605], "b": [0.0, 0.3128], "th": -2.1974595427075267, "flip": false, "col": "#8fa3d9"}, {"pts": [[-0.26487, 0.05338], [0.239, 0.1055], [0.14873, -0.09634], [-0.12207, -0.09634], [-0.18117, -0.06222]], "a": [0.12207, -0.44094], "b": [-0.71323, 0.3498], "th": 0.9441331108822667, "flip": false, "col": "#c4c4c4"}, {"pts": [[-0.0667, -0.09531], [0.02356, 0.10653], [0.0601, 0.05607], [-0.0273, -0.09531]], "a": [0.33751, -0.44197], "b": [-1.13624, 0.24813], "th": -2.1974595427075267, "flip": false, "col": "#e07a5f"}, {"pts": [[-0.24032, -0.11786], [-0.13692, 0.11335], [0.13388, 0.11335], [0.26354, -0.06574]], "a": [0.13692, 0.42393], "b": [0.61305, -0.28412], "th": -2.1974595427075267, "flip": false, "col": "#81b29a"}, {"pts": [[-0.26698, 0.1194], [0.23689, 0.17151], [0.03009, -0.29091]], "a": [0.16358, 0.18668], "b": [-0.0, -0.3128], "th": 0.9441331108822667, "flip": false, "col": "#f2cc8f"}, {"pts": [[-0.21981, -0.17479], [-0.013, 0.28763], [0.05183, 0.19809], [0.20693, -0.07056], [0.17003, -0.13447]], "a": [0.41347, 0.07056], "b": [-0.64585, -0.30088], "th": -2.1974595427075267, "flip": false, "col": "#3d85c6"}, {"pts": [[-0.19792, 0.08045], [0.19191, 0.12077], [0.00601, -0.20122]], "a": [0.39159, -0.18468], "b": [-1.38909, -0.34589], "th": 0.9441331108822667, "flip": false, "col": "#b07cc6"}, {"pts": [[-0.07797, 0.08955], [-0.03857, 0.08955], [0.11653, -0.17909]], "a": [0.34877, 0.44774], "b": [-0.72921, -0.44839], "th": 0.9441331108822667, "flip": false, "col": "#e6a0c4"}, {"pts": [[-0.11176, 0.00736], [-0.0508, 0.14367], [0.16257, -0.15103]], "a": [-0.22167, -0.35213], "b": [-0.55141, 0.20968], "th": -2.1974595427075267, "flip": false, "col": "#6cc5c0"}],g=document.getElementById("g"),NS="http://www.w3.org/2000/svg";
+const els=P.map(p=>{const e=document.createElementNS(NS,"polygon");e.setAttribute("points",p.pts.map(q=>q.join(",")).join(" "));e.setAttribute("fill",p.col);g.appendChild(e);return e;});
+const ease=s=>s<.5?4*s*s*s:1-(-2*s+2)**3/2,cl=s=>Math.min(1,Math.max(0,s));
+function draw(u){P.forEach((p,k)=>{const s=ease(cl(u*1.5-.5*k/Math.max(1,P.length-1)));
+let d=p.th;const th=s*d*180/Math.PI,x=p.a[0]+s*(p.b[0]-p.a[0]),y=p.a[1]+s*(p.b[1]-p.a[1]),f=p.flip?Math.cos(Math.PI*s):1;
+els[k].setAttribute("transform",`translate(${x} ${y}) rotate(${th}) scale(1 ${f})`);});}
+const sl=document.getElementById("t"),bt=document.getElementById("play");let on=!matchMedia("(prefers-reduced-motion: reduce)").matches,t0=performance.now(),off=0;const C=9000;
+const ph=ms=>{const c=(ms%C)/C;return c<.12?0:c<.45?(c-.12)/.33:c<.62?1:c<.95?1-(c-.62)/.33:0;};
+function tick(n){if(on){const u=ph(n-t0+off);draw(u);sl.value=u*1000;}requestAnimationFrame(tick);}
+sl.oninput=()=>{on=false;bt.textContent="Play";draw(sl.value/1000);};
+bt.onclick=()=>{on=!on;bt.textContent=on?"Pause":"Play";if(on){off=.12*C+sl.value/1000*.33*C;t0=performance.now();}};
+bt.textContent=on?"Pause":"Play";draw(0);requestAnimationFrame(tick);
+</script></body></html>
