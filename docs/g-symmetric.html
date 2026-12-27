@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/polygon-dissections/g-symmetric.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<title>Symmetric · Polygon dissections</title>
+<meta name="description" content="Both shapes look the same after a half turn.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.4rem 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  @media (max-width: 34rem) { .grid, .grid.big { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; } }
+  .card { text-decoration: none; font-size: .9rem; line-height: 1.4; }
+  .card b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  .card:hover b { text-decoration-color: currentColor; }
+  .pic { display: flex; gap: 4%; align-items: center; justify-content: center; aspect-ratio: 2; padding: 3%; margin-bottom: .45rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .pic svg { width: 48%; height: 100%; display: block; }
+  .what { display: block; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .chip { font-size: .72rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .05rem .5rem; margin-left: .3rem; white-space: nowrap; }
+  .chip.better, .chip.first { color: var(--fg); border-color: currentColor; }
+  .chip.worse { opacity: .6; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45; color: #fff; background: rgba(20,20,20,.85); border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Polygon dissections</a>
+<h1>Symmetric</h1>
+<p class="lede">Both shapes look the same after a half turn.</p>
+<div class="grid">
+<a class="card" href="4-6s.html" data-tip="Square to hexagon|6 pieces, none turned over|Without symmetry: 5 pieces|Smallest piece: 3.6% of the area"><span class="pic"><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="147.19,389.23 240.32,340.75 316.42,389.23" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="199.68,99.25 292.81,50.77 389.23,50.77 389.23,220.0" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="215.42,324.89 224.58,115.11 389.23,220.0 389.23,389.23 316.42,389.23" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="123.58,50.77 224.58,115.11 215.42,324.89 50.77,220.0 50.77,50.77" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,389.23 50.77,220.0 240.32,340.75 147.19,389.23" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="199.68,99.25 123.58,50.77 292.81,50.77" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 393" stroke-linejoin="round">
+<polygon points="87.13,119.55 131.42,42.83 207.55,42.83" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 87.13,119.55 155.74,75.84 232.45,196.26" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 207.55,196.26 284.26,316.69 232.45,349.69 131.42,349.69" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="155.74,75.84 207.55,42.83 308.58,42.83 397.17,196.26 232.45,196.26" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="207.55,196.26 397.17,196.26 352.87,272.98 284.26,316.69" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="232.45,349.69 352.87,272.98 308.58,349.69" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Square to hexagon</b><span class="what">6 pieces</span></a>
+<a class="card" href="4-8o2s.html" data-tip="Square to octagram {8/2}|10 pieces, none turned over|Smallest piece: 3.0% of the area"><span class="pic"><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="50.77,389.23 50.77,220.0 255.05,304.62 220.0,389.23" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="255.05,304.62 304.62,184.95 354.18,205.48" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="255.05,304.62 135.38,255.05 220.0,220.0" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="220.0,220.0 304.62,184.95 255.05,304.62" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="220.0,220.0 184.95,135.38 304.62,184.95" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="220.0,389.23 255.05,304.62 354.18,205.48 389.23,220.0 389.23,389.23" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="389.23,50.77 389.23,220.0 184.95,135.38 220.0,50.77" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="135.38,255.05 184.95,135.38 220.0,220.0 220.0,220.0" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,220.0 50.77,50.77 220.0,50.77 184.95,135.38 85.82,234.52" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="85.82,234.52 184.95,135.38 135.38,255.05" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="41.08,220.0 93.49,167.6 220.0,220.0 167.6,346.51" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="145.89,115.19 220.0,41.08 250.7,71.78" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="272.4,346.51 346.51,272.4 346.51,346.51" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="272.4,93.49 346.51,93.49 346.51,167.6" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="93.49,167.6 93.49,93.49 167.6,93.49" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="167.6,346.51 220.0,220.0 346.51,272.4 294.11,324.81 189.3,368.22" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="220.0,220.0 272.4,93.49 398.92,220.0 346.51,272.4" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="93.49,272.4 167.6,346.51 93.49,346.51 93.49,346.51" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="93.49,167.6 145.89,115.19 250.7,71.78 272.4,93.49 220.0,220.0" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="189.3,368.22 294.11,324.81 220.0,398.92" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Square to octagram {8/2}</b><span class="what">10 pieces</span></a>
+</div>
+<footer><a href="https://www.gavin-theobald.uk/HTML/Index.html">Gavin Theobald's Geometric Dissections</a><a href="https://jonathangun.github.io/packing-gallery/">Packing gallery</a><a href="https://github.com/JonathanGun/polygon-dissections">Source</a></footer>
+</main>
+<script>
+(() => {
+  if (matchMedia("(hover: none)").matches) return;
+  const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+  let timer, cur = null;
+  const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+  const show = el => {
+    tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8) + scrollX + "px";
+    tip.style.top = (r.bottom + h + 8 > innerHeight && r.top > h + 8 ? r.top - h - 8 : r.bottom + 8) + scrollY + "px"; tip.classList.add("on");
+  };
+  const on = e => { const el = e.target.closest?.("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 250); };
+  const off = e => { const el = e.target.closest?.("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+  for (const [a, f] of [["mouseover", on], ["mouseout", off], ["focusin", on], ["focusout", off]]) document.addEventListener(a, f);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/polygon-dissections/g-polygons.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<title>Polygon to polygon · Polygon dissections</title>
+<meta name="description" content="One regular polygon into another.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.4rem 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  @media (max-width: 34rem) { .grid, .grid.big { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; } }
+  .card { text-decoration: none; font-size: .9rem; line-height: 1.4; }
+  .card b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  .card:hover b { text-decoration-color: currentColor; }
+  .pic { display: flex; gap: 4%; align-items: center; justify-content: center; aspect-ratio: 2; padding: 3%; margin-bottom: .45rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .pic svg { width: 48%; height: 100%; display: block; }
+  .what { display: block; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .chip { font-size: .72rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .05rem .5rem; margin-left: .3rem; white-space: nowrap; }
+  .chip.better, .chip.first { color: var(--fg); border-color: currentColor; }
+  .chip.worse { opacity: .6; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45; color: #fff; background: rgba(20,20,20,.85); border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Polygon dissections</a>
+<h1>Polygon to polygon</h1>
+<p class="lede">One regular polygon into another.</p>
+<div class="grid">
+<a class="card" href="3-4.html" data-tip="Triangle to square|4 pieces, none turned over|Best known: 4 pieces|Smallest piece: 14.3% of the area"><span class="pic"><svg viewBox="0 0 440 391" stroke-linejoin="round">
+<polygon points="129.79,354.5 233.96,263.46 313.52,354.5" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="233.96,263.46 311.86,195.38 403.73,354.5 313.52,354.5" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="128.14,195.38 220.0,36.27 311.86,195.38 207.69,286.42" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="36.27,354.5 128.14,195.38 207.69,286.42 129.79,354.5" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="195.58,50.77 389.23,50.77 389.23,220.0" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="244.42,389.23 294.15,136.91 389.23,220.0 389.23,389.23" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,389.23 50.77,220.0 294.15,136.91 244.42,389.23" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,220.0 50.77,50.77 195.58,50.77 294.15,136.91" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Triangle to square</b> <span class="chip">Tie</span><span class="what">4 pieces</span></a>
+<a class="card" href="3-5.html" data-tip="Triangle to pentagon|6 pieces, none turned over|Best known: 6 pieces|Smallest piece: 5.7% of the area"><span class="pic"><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<polygon points="110.63,379.64 160.91,219.17 308.48,379.64" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="160.91,219.17 373.67,171.61 396.96,171.61 329.37,379.64 308.48,379.64" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="160.91,219.17 175.82,171.61 373.67,171.61" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 186.2,67.59 220.0,171.61" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 175.82,171.61 110.63,379.64" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="186.2,67.59 220.0,43.04 396.96,171.61 220.0,171.61" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 391" stroke-linejoin="round">
+<polygon points="36.27,354.5 128.14,195.38 177.99,354.5" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="128.14,195.38 220.0,36.27 311.86,195.38 317.74,214.12 133.4,212.18" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="311.86,195.38 403.73,354.5 361.72,354.5" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="133.4,212.18 225.57,213.15 177.99,354.5" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="177.99,354.5 328.26,247.72 361.72,354.5" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="177.99,354.5 225.57,213.15 317.74,214.12 328.26,247.72" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Triangle to pentagon</b> <span class="chip">Tie</span><span class="what">6 pieces</span></a>
+<a class="card" href="3-12.html" data-tip="Triangle to dodecagon|8 pieces, none turned over|Best known: 8 pieces|Smallest piece: 1.0% of the area"><span class="pic"><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="93.09,93.09 173.55,46.63 266.45,46.63 346.91,93.09 393.37,173.55 312.91,127.09 220.0,127.09 139.54,173.55" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="266.45,393.37 352.91,173.55 393.37,173.55 393.37,266.45 346.91,346.91" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="266.45,173.55 367.2,158.44 393.37,173.55" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="139.54,173.55 220.0,127.09 312.91,127.09 367.2,158.44 266.45,173.55" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="46.63,173.55 93.09,93.09 139.54,173.55" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="147.38,378.26 280.23,358.33 266.45,393.37 173.55,393.37" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="46.63,173.55 133.09,173.55 280.23,358.33 147.38,378.26 93.09,346.91 46.63,266.45" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="133.09,173.55 352.91,173.55 280.23,358.33" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 391" stroke-linejoin="round">
+<polygon points="152.75,257.97 220.0,231.52 291.47,242.24 348.0,287.25 374.45,354.5 317.92,309.48 246.45,298.77 179.2,325.22" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="179.2,325.22 246.45,298.77 317.92,309.48 374.45,354.5 190.72,354.5" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="311.86,195.38 351.48,264.01 348.0,287.25" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="265.01,174.99 272.25,126.76 311.86,195.38 348.0,287.25 291.47,242.24" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="220.0,231.52 265.01,174.99 291.47,242.24" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="348.0,287.25 351.48,264.01 403.73,354.5 374.45,354.5" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="128.14,195.38 220.0,36.27 272.25,126.76 265.01,174.99 220.0,231.52 152.75,257.97" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="36.27,354.5 128.14,195.38 190.72,354.5" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Triangle to dodecagon</b> <span class="chip">Tie</span><span class="what">8 pieces</span></a>
+<a class="card" href="4-5.html" data-tip="Square to pentagon|6 pieces, none turned over|Best known: 6 pieces|Smallest piece: 11.2% of the area"><span class="pic"><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<polygon points="110.63,379.64 204.47,280.85 308.48,379.64" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="204.47,280.85 308.22,171.61 396.96,171.61 329.37,379.64 308.48,379.64" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 186.2,67.59 220.0,171.61" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 110.37,171.61 214.38,270.4 110.63,379.64" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="110.37,171.61 308.22,171.61 214.38,270.4" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="186.2,67.59 220.0,43.04 396.96,171.61 220.0,171.61" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="228.5,50.77 389.23,50.77 389.23,220.0" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,50.77 228.5,50.77 300.59,126.68 67.74,237.87 50.77,220.0" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="67.74,237.87 184.17,182.27 211.5,389.23" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="211.5,389.23 334.53,162.41 389.23,220.0 389.23,389.23" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,220.0 211.5,389.23 50.77,389.23" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="184.17,182.27 300.59,126.68 334.53,162.41 211.5,389.23" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Square to pentagon</b> <span class="chip">Tie</span><span class="what">6 pieces</span></a>
+<a class="card" href="4-12.html" data-tip="Square to dodecagon|6 pieces, none turned over|Best known: 6 pieces|Smallest piece: 2.2% of the area"><span class="pic"><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="291.53,220.0 317.71,122.29 389.23,50.77 363.05,148.47 389.23,246.18 389.23,389.23 317.71,317.71" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="363.05,148.47 389.23,50.77 389.23,246.18" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,389.23 50.77,246.18 122.29,317.71" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="220.0,291.53 291.53,220.0 317.71,317.71" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,246.18 50.77,50.77 389.23,50.77 317.71,122.29 291.53,220.0 220.0,291.53 122.29,317.71" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,389.23 122.29,317.71 220.0,291.53 317.71,317.71 389.23,389.23" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="93.09,93.09 173.55,46.63 266.45,46.63 346.91,93.09 393.37,173.55 312.91,127.09 220.0,127.09" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="266.45,393.37 393.37,266.45 346.91,346.91" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="93.09,93.09 220.0,127.09 139.54,173.55" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="46.63,173.55 93.09,93.09 139.54,173.55" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="46.63,173.55 139.54,173.55 220.0,127.09 312.91,127.09 393.37,173.55 393.37,266.45 266.45,393.37" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="46.63,266.45 46.63,173.55 266.45,393.37 173.55,393.37 93.09,346.91" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Square to dodecagon</b> <span class="chip">Tie</span><span class="what">6 pieces</span></a>
+<a class="card" href="5-8.html" data-tip="Pentagon to octagon|9 pieces, none turned over|Best known: 9 pieces|Smallest piece: 1.5% of the area"><span class="pic"><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<polygon points="113.96,171.61 218.14,250.32 236.15,379.64 131.97,300.93" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="218.14,250.32 347.46,232.31 393.32,171.61 396.96,171.61 329.37,379.64 236.15,379.64" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="131.97,300.93 236.15,379.64 178.2,379.64" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="113.96,171.61 393.32,171.61 347.46,232.31 218.14,250.32" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="56.01,171.61 113.96,171.61 131.97,300.93" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 186.2,67.59 220.0,171.61" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="119.81,379.64 152.66,336.16 178.2,379.64" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 56.01,171.61 152.66,336.16 119.81,379.64 110.63,379.64" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="186.2,67.59 220.0,43.04 396.96,171.61 220.0,171.61" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="291.58,392.81 291.58,249.65 392.81,148.42 392.81,291.58" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="210.03,108.8 291.58,47.19 392.81,148.42 291.58,249.65 291.58,333.06 288.4,335.47" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="148.42,392.81 199.11,354.51 291.58,392.81" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,231.83 47.19,148.42 148.42,47.19 291.58,47.19" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 199.11,354.51 148.42,392.81" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="55.22,225.76 210.03,108.8 249.21,222.13" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="240.5,371.65 291.58,333.06 291.58,392.81" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 47.19,231.83 55.22,225.76 251.85,363.08 240.5,371.65" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="55.22,225.76 249.21,222.13 288.4,335.47 251.85,363.08" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Pentagon to octagon</b> <span class="chip">Tie</span><span class="what">9 pieces</span></a>
+<a class="card" href="5-10.html" data-tip="Pentagon to decagon|9 pieces, none turned over|Best known: 9 pieces|Smallest piece: 1.1% of the area"><span class="pic"><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<polygon points="45.0,211.43 55.99,177.61 216.25,199.89 240.66,275.01 153.16,211.43" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="311.21,132.12 394.66,212.47 361.58,314.3 343.61,314.3" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="222.69,314.3 293.87,167.8 311.21,132.12 343.61,314.3" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="311.21,132.12 332.8,87.67 361.58,108.57 395.0,211.43 394.66,212.47" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="45.0,211.43 153.16,211.43 119.73,314.3 361.58,314.3 274.08,377.87 165.92,377.87 78.42,314.3" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="178.88,84.88 216.25,199.89 198.91,197.47" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="55.99,177.61 78.42,108.57 165.92,45.0 178.88,84.88 198.91,197.47" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="119.73,314.3 152.82,212.47 234.13,290.75 222.69,314.3" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="152.82,212.47 153.16,211.43 240.66,275.01 165.92,45.0 274.08,45.0 332.8,87.67 234.13,290.75" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<polygon points="94.36,311.7 185.61,360.39 288.06,346.15 282.11,379.64 127.37,379.64" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 132.67,106.48 223.01,154.69 220.0,171.61" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="220.0,171.61 240.25,57.75 366.27,149.31 396.96,171.61" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="282.11,379.64 288.06,346.15 362.58,274.41 363.61,274.27 329.37,379.64" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="94.36,311.7 168.87,239.96 214.08,332.99 380.69,172.58 362.58,274.41 288.06,346.15 185.61,360.39" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="76.83,275.62 127.37,379.64 110.63,379.64" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 181.03,171.61 168.87,239.96 94.36,311.7 76.83,275.62" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="132.67,106.48 220.0,43.04 240.25,57.75 223.01,154.69" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="168.87,239.96 181.03,171.61 396.96,171.61 363.61,274.27 362.58,274.41 380.69,172.58 214.08,332.99" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Pentagon to decagon</b> <span class="chip">Tie</span><span class="what">9 pieces</span></a>
+<a class="card" href="6-8.html" data-tip="Hexagon to octagon|8 pieces, none turned over|Best known: 8 pieces|Smallest piece: 1.8% of the area"><span class="pic"><svg viewBox="0 0 440 393" stroke-linejoin="round">
+<polygon points="42.83,196.26 131.42,196.26 219.39,280.5 93.05,283.24" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="93.05,283.24 219.39,280.5 291.66,349.69 131.42,349.69" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="267.24,199.09 397.17,196.26 308.58,349.69 291.66,349.69 270.06,329.01" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="173.37,109.21 210.6,70.33 212.25,146.44" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,196.26 220.0,196.26 169.78,109.29 173.37,109.21 267.24,199.09 270.06,329.01" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,42.83 236.92,42.83 173.37,109.21 169.78,109.29" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="210.6,70.33 236.92,42.83 308.58,42.83 397.17,196.26 267.24,199.09 212.25,146.44" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 131.42,42.83 220.0,196.26" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="47.19,291.58 47.19,152.37 144.18,99.15 142.06,196.71" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="181.36,392.81 308.86,270.73 390.02,294.38 291.58,392.81" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 148.42,190.35 194.83,379.92 181.36,392.81 148.42,392.81" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="249.65,89.12 291.58,47.19 333.51,89.12" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,152.37 47.19,148.42 148.42,47.19 291.58,47.19 142.06,196.71 144.18,99.15" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="308.86,270.73 392.81,190.35 392.81,291.58 390.02,294.38" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="148.42,190.35 249.65,89.12 333.51,89.12 392.81,148.42 392.81,190.35 335.79,244.94" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="148.42,190.35 335.79,244.94 194.83,379.92" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Hexagon to octagon</b> <span class="chip">Tie</span><span class="what">8 pieces</span></a>
+<a class="card" href="7-8.html" data-tip="Heptagon to octagon|11 pieces, none turned over|Best known: 11 pieces|Smallest piece: 1.3% of the area"><span class="pic"><svg viewBox="0 0 440 431" stroke-linejoin="round">
+<polygon points="321.6,283.37 341.24,197.31 374.36,172.52 395.37,264.54" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="341.24,197.31 360.63,112.36 374.36,172.52" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="138.05,226.65 273.01,215.6 284.05,350.56 294.49,359.42 206.22,359.42" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="273.01,215.6 360.63,112.36 304.24,359.42 294.49,359.42 284.05,350.56" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="79.37,112.36 164.41,71.41 225.67,123.4 138.05,226.65" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="164.41,71.41 220.0,44.63 360.63,112.36 225.67,123.4" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="138.05,226.65 225.67,123.4 360.63,112.36 273.01,215.6" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="298.05,386.57 321.6,283.37 395.37,264.54" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="141.95,386.57 163.61,359.42 304.24,359.42 298.05,386.57" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="98.64,332.26 185.27,332.26 141.95,386.57" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+<polygon points="44.63,264.54 79.37,112.36 206.22,359.42 163.61,359.42 185.27,332.26 98.64,332.26" fill="#8fa3d9" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="132.14,291.58 172.67,200.4 247.03,231.2 175.88,291.58" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="206.88,106.8 233.37,47.19 277.12,47.19" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="175.88,291.58 247.03,231.2 392.81,291.58 291.58,392.81 190.35,291.58" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="269.25,53.86 277.12,47.19 291.58,47.19 392.81,148.42 392.81,291.58" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 47.19,148.42 172.67,200.4 132.14,291.58" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,148.42 148.42,47.19 233.37,47.19 206.88,106.8" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 190.35,291.58 291.58,392.81 148.42,392.81" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,148.42 206.88,106.8 121.55,179.22" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="155.89,150.07 269.25,53.86 282.83,79.99 157.01,186.78" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="226.84,127.51 282.83,79.99 316.7,145.16" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+<polygon points="121.55,179.22 155.89,150.07 157.01,186.78 226.84,127.51 316.7,145.16 392.81,291.58" fill="#8fa3d9" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Heptagon to octagon</b> <span class="chip">Tie</span><span class="what">11 pieces</span></a>
+<a class="card" href="5-12.html" data-tip="Pentagon to dodecagon|10 pieces, none turned over|Best known: 10 pieces|Smallest piece: 1.3% of the area"><span class="pic"><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="188.75,72.96 263.92,164.57 252.2,182.87" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="173.55,46.63 266.45,46.63 319.73,77.39 263.92,164.57 188.75,72.96" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="93.09,346.91 346.91,346.91 266.45,393.37 173.55,393.37" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="300.46,266.45 393.37,266.45 346.91,346.91" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="249.0,326.02 303.17,271.14 346.91,346.91 259.82,346.91" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="120.27,77.39 173.55,46.63 303.17,271.14 249.0,326.02" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="252.2,182.87 319.73,77.39 346.91,93.09 393.37,173.55 393.37,266.45 300.46,266.45" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="49.34,271.14 161.66,157.34 132.9,346.91 93.09,346.91" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="132.9,346.91 161.66,157.34 259.82,346.91" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="46.63,266.45 46.63,173.55 93.09,93.09 120.27,77.39 161.66,157.34 49.34,271.14" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<polygon points="309.31,379.64 363.17,275.62 329.37,379.64" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="301.43,171.61 396.96,171.61 363.17,275.62 350.26,300.54 304.03,228.33" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="70.02,239.06 304.03,228.33 231.82,274.56 146.16,278.49" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="146.16,278.49 231.82,274.56 192.39,350.7" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="202.43,55.8 220.0,43.04 277.57,84.87 214.49,135.28" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 301.43,171.61 304.03,228.33 65.03,239.29" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="192.39,350.7 231.82,274.56 304.03,228.33 350.26,300.54 309.31,379.64 193.72,379.64" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="214.49,135.28 277.57,84.87 396.96,171.61 220.0,171.61" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 202.43,55.8 220.0,171.61" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="65.03,239.29 70.02,239.06 146.16,278.49 192.39,350.7 193.72,379.64 110.63,379.64" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Pentagon to dodecagon</b> <span class="chip">Tie</span><span class="what">10 pieces</span></a>
+<a class="card" href="9-12.html" data-tip="Enneagon to dodecagon|13 pieces, none turned over|Best known: 14 pieces|Also known: 13 with 3 turned over|Smallest piece: 0.8% of the area"><span class="pic"><svg viewBox="0 0 440 435" stroke-linejoin="round">
+<polygon points="66.34,311.41 45.26,191.89 105.95,86.78 70.07,290.25" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="115.65,114.4 142.62,81.46 329.59,112.08 309.93,223.59 291.26,230.64 202.26,216.06 132.48,158.94" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="220.0,45.26 334.05,86.78 329.59,112.08 127.41,78.96" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="202.26,216.06 291.26,230.64 234.13,300.43" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="234.13,300.43 291.26,230.64 309.93,223.59 280.68,389.43 219.55,389.43" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="280.68,389.43 299.22,284.32 373.66,311.41" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="81.83,223.59 101.49,112.08 115.65,114.4 147.52,198.77" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="101.49,112.08 105.95,86.78 127.41,78.96 142.62,81.46 115.65,114.4" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="132.48,158.94 202.26,216.06 234.13,300.43 219.55,389.43" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="66.34,311.41 81.83,223.59 147.52,198.77 219.55,389.43 159.32,389.43" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+<polygon points="299.22,284.32 306.1,245.31 336.44,297.86" fill="#8fa3d9" stroke="#fff" stroke-width="2"/>
+<polygon points="306.1,245.31 334.05,86.78 394.74,191.89 317.19,237.92 317.52,265.09" fill="#c4c4c4" stroke="#fff" stroke-width="2"/>
+<polygon points="317.19,237.92 394.74,191.89 373.66,311.41 336.44,297.86 317.52,265.09" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="93.09,93.09 227.91,257.79 241.93,274.92 134.42,211.09" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="195.48,355.38 293.07,186.35 393.37,245.9 393.37,266.45 346.91,346.91 266.45,393.37 217.41,393.37" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="60.63,197.78 147.91,249.6 189.24,367.61 166.15,380.56" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="300.46,173.55 346.91,93.09 393.37,173.55" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="93.09,93.09 173.55,46.63 266.45,46.63 284.26,56.91 132.98,141.82" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="132.98,141.82 204.14,101.87 202.62,226.9" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="293.07,186.35 300.46,173.55 393.37,173.55 393.37,245.9" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="166.15,380.56 189.24,367.61 209.47,379.62 217.41,393.37 173.55,393.37" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="46.63,173.55 173.55,393.37 93.09,346.91 46.63,266.45" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="202.62,226.9 204.14,101.87 284.26,56.91 346.91,93.09 241.93,274.92" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+<polygon points="94.15,217.69 134.42,211.09 147.91,249.6" fill="#8fa3d9" stroke="#fff" stroke-width="2"/>
+<polygon points="134.42,211.09 241.93,274.92 195.48,355.38 209.47,379.62 189.24,367.61" fill="#c4c4c4" stroke="#fff" stroke-width="2"/>
+<polygon points="46.63,173.55 93.09,93.09 134.42,211.09 94.15,217.69 60.63,197.78" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Enneagon to dodecagon</b> <span class="chip better">Better</span><span class="what">13 pieces</span></a>
+</div>
+<h2>Turning pieces over</h2>
+<div class="grid">
+<a class="card" href="4-6r.html" data-tip="Square to hexagon|5 pieces, none turned over|Best known: 5 pieces|Smallest piece: 0.6% of the area"><span class="pic"><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<polygon points="50.77,50.77 389.23,50.77 389.23,113.06 215.04,181.57" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,389.23 50.77,113.06 71.99,104.71 183.89,389.23" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="183.89,389.23 389.23,389.23 389.23,113.06 215.04,181.57" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="215.04,181.57 111.14,98.84 50.77,50.77 162.68,335.29 183.89,389.23 183.89,389.23 213.2,193.79 215.04,181.57" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="50.77,50.77 50.77,113.06 71.99,104.71" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 393" stroke-linejoin="round">
+<polygon points="42.83,196.26 131.42,42.83 173.77,325.24 121.8,333.04" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="157.11,214.17 387.55,179.61 397.17,196.26 173.77,325.24" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,42.83 308.58,42.83 387.55,179.61 157.11,214.17" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,349.69 173.77,325.24 397.17,196.26 364.61,252.65 308.58,349.69 308.58,349.69 298.16,349.69 131.42,349.69" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="121.8,333.04 173.77,325.24 131.42,349.69" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Square to hexagon</b> <span class="chip">Tie</span><span class="what">5 pieces</span></a>
+<a class="card" href="5-6r.html" data-tip="Pentagon to hexagon|7 pieces, 1 turned over|Best known: 7 pieces|Smallest piece: 4.9% of the area"><span class="pic"><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="43.04,171.61 186.2,67.59 220.0,171.61" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="101.83,171.61 310.69,171.61 275.65,209.94" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 101.83,171.61 197.91,192.8 227.6,286.6 142.54,379.64 110.63,379.64" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="197.91,192.8 275.65,209.94 329.37,379.64 227.6,286.6" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="197.91,192.8 275.65,209.94 329.37,379.64 227.6,286.6" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="275.65,209.94 310.69,171.61 396.96,171.61 329.37,379.64" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="142.54,379.64 227.6,286.6 329.37,379.64" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="186.2,67.59 220.0,43.04 396.96,171.61 220.0,171.61" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 393" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="278.32,66.27 397.17,196.26 298.06,241.29" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="256.89,42.83 308.58,42.83 397.17,196.26" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="82.45,127.64 131.42,42.83 256.89,42.83 278.32,66.27 170.9,255.64 131.42,212.45" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 82.45,127.64 131.42,212.45 131.42,349.69" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 82.45,127.64 131.42,212.45 131.42,349.69" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="198.95,286.32 397.17,196.26 308.58,349.69 256.89,349.69" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,349.69 131.42,212.45 256.89,349.69" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="170.9,255.64 278.32,66.27 298.06,241.29 198.95,286.32" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Pentagon to hexagon</b> <span class="chip worse">Worse</span><span class="what">7 pieces, 1 turned over</span></a>
+<a class="card" href="5-7r.html" data-tip="Pentagon to heptagon|9 pieces, none turned over|Best known: 9 pieces|Smallest piece: 2.7% of the area"><span class="pic"><svg viewBox="0 0 440 431" stroke-linejoin="round">
+<polygon points="289.12,298.27 168.61,106.08 220.0,44.63 360.63,112.36 329.11,250.46" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="237.98,359.42 254.93,339.16 329.11,250.46 304.24,359.42" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="228.87,202.17 289.12,298.27 261.33,331.5 50.86,246.85" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="298.05,386.57 360.63,112.36 395.37,264.54" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="141.95,386.57 163.61,359.42 304.24,359.42 298.05,386.57" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="98.64,332.26 185.27,332.26 141.95,386.57" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="237.98,359.42 261.33,331.5 50.86,246.85 47.85,250.46 44.63,264.54 98.64,332.26 185.27,332.26 180.88,337.76 163.61,359.42" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="86.16,237.99 86.16,237.99 228.87,202.17 202.23,159.7 168.61,106.08 50.86,246.85" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="50.86,246.85 168.61,106.08 220.0,44.63 79.37,112.36 47.85,250.46" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<polygon points="215.22,233.73 336.86,171.61 396.96,171.61 329.37,379.64 252.13,379.64" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="115.16,379.64 211.14,330.63 252.13,379.64 226.66,379.64" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="186.2,67.59 220.0,43.04 396.96,171.61 220.0,171.61" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="78.13,171.61 215.22,233.73 252.13,379.64" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="90.65,227.39 124.14,226.61 211.14,330.63 187.22,342.84" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="127.56,373.31 144.24,291.46 187.22,342.84" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 78.13,171.61 124.14,226.61 97.44,227.24 90.65,227.39 144.24,291.46 127.56,373.31 115.16,379.64 110.63,379.64" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 186.2,67.59 205.06,125.63 220.0,171.61 78.13,171.61 78.13,171.61" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="78.13,171.61 155.37,171.61 332.33,171.61 336.86,171.61 215.22,233.73" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Pentagon to heptagon</b> <span class="chip">Tie</span><span class="what">9 pieces</span></a>
+<a class="card" href="5-8r.html" data-tip="Pentagon to octagon|8 pieces, 1 turned over|Best known: 8 pieces, 1 turned over|Smallest piece: 5.6% of the area"><span class="pic"><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="43.04,171.61 186.2,67.59 220.0,171.61" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="169.73,379.64 282.89,314.49 320.4,379.64" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="282.89,314.49 316.83,188.41 294.99,171.61 396.96,171.61 329.37,379.64 320.4,379.64" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="169.73,379.64 203.68,253.56 316.83,188.41 282.89,314.49" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="43.04,171.61 49.95,171.61 77.59,219.61 203.68,253.56 169.73,379.64 110.63,379.64" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="49.95,171.61 294.99,171.61 181.83,236.76 70.15,206.69" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="70.15,206.69 181.83,236.76 294.99,171.61 316.83,188.41 203.68,253.56 77.59,219.61" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="70.15,206.69 181.83,236.76 294.99,171.61 316.83,188.41 203.68,253.56 77.59,219.61" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="186.2,67.59 220.0,43.04 396.96,171.61 220.0,171.61" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="109.76,131.57 297.11,81.13 290.98,200.89" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="233.3,334.53 392.81,291.58 291.58,392.81" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="284.85,320.65 297.11,81.13 306.61,78.57 364.9,136.86 364.9,280.02 392.81,291.58" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 190.35,291.58 291.58,392.81 148.42,392.81" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 47.19,148.42 109.76,131.57 240.62,332.56 233.3,334.53 190.35,291.58" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,148.42 148.42,47.19 275.23,47.19 306.61,78.57" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="275.23,47.19 291.58,47.19 392.81,148.42 392.81,291.58 364.9,280.02 364.9,136.86" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="275.23,47.19 291.58,47.19 392.81,148.42 392.81,291.58 364.9,280.02 364.9,136.86" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="109.76,131.57 290.98,200.89 284.85,320.65 240.62,332.56" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Pentagon to octagon</b> <span class="chip">Tie</span><span class="what">8 pieces, 1 turned over</span></a>
+<a class="card" href="6-7r.html" data-tip="Hexagon to heptagon|8 pieces, none turned over|Best known: 8 pieces|Smallest piece: 2.7% of the area"><span class="pic"><svg viewBox="0 0 440 431" stroke-linejoin="round">
+<polygon points="220.0,44.63 360.63,112.36 344.07,184.91 338.92,185.83" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="239.39,153.45 276.09,359.42 163.61,359.42 185.27,332.26 98.64,332.26 44.63,264.54 62.81,184.91" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="298.05,386.57 305.82,352.52 360.63,112.36 395.37,264.54" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="141.95,386.57 163.61,359.42 304.24,359.42 298.05,386.57" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="98.64,332.26 185.27,332.26 141.95,386.57" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="276.09,359.42 276.09,359.42 304.24,359.42 344.07,184.91 338.92,185.83" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="239.39,153.45 239.39,153.45 276.09,359.42 294.61,308.25 297.81,299.41 338.92,185.83 220.0,44.63 220.0,44.63" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="62.81,184.91 239.39,153.45 220.0,44.63 220.0,44.63 79.37,112.36" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 393" stroke-linejoin="round">
+<polygon points="131.42,349.69 268.07,288.33 311.1,345.34 308.58,349.69" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="45.35,191.91 131.42,42.83 305.3,143.23 235.76,225.79 229.22,193.11 175.67,256.7 92.56,254.47" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,349.69 153.01,324.06 305.3,143.23 268.07,288.33" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="132.72,307.69 229.22,193.11 235.76,225.79 148.82,329.03" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="92.56,254.47 175.67,256.7 132.72,307.69" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 45.35,191.91 148.82,329.03 131.42,349.69 131.42,349.69" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,42.83 131.42,42.83 308.58,42.83 366.54,143.23 371.06,151.04 397.17,196.26 223.28,95.87 223.28,95.87" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="268.07,288.33 305.3,143.23 305.3,143.23 397.17,196.26 311.1,345.34" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Hexagon to heptagon</b> <span class="chip">Tie</span><span class="what">8 pieces</span></a>
+<a class="card" href="6-8r.html" data-tip="Hexagon to octagon|7 pieces, 2 turned over|Best known: 7 pieces, 2 turned over|Smallest piece: 11.3% of the area"><span class="pic"><svg viewBox="0 0 440 393" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="296.77,171.05 385.48,216.51 344.95,286.7 237.5,286.7" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="308.58,42.83 397.17,196.26 385.48,216.51 296.77,171.05 256.91,47.36 201.13,42.83" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="256.91,47.36 296.77,171.05 237.5,286.7 197.63,163.01" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 46.99,189.06 73.94,202.88 197.63,163.01 237.5,286.7 167.79,286.7 131.42,349.69" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="46.99,189.06 131.42,42.83 201.13,42.83 141.86,158.49" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="46.99,189.06 141.86,158.49 201.13,42.83 256.91,47.36 197.63,163.01 73.94,202.88" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="46.99,189.06 141.86,158.49 201.13,42.83 256.91,47.36 197.63,163.01 73.94,202.88" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="131.42,349.69 167.79,286.7 344.95,286.7 308.58,349.69" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,349.69 167.79,286.7 344.95,286.7 308.58,349.69" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="283.01,291.58 287.47,202.41 392.81,148.42 392.81,291.58" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="123.54,96.5 124.83,70.78 234.63,70.78 335.86,172.01 392.81,148.42 287.47,202.41" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="148.42,392.81 249.65,291.58 392.81,291.58 291.58,392.81" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 115.53,256.55 119.54,176.53 283.47,282.43 283.01,291.58 249.65,291.58 148.42,392.81" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,148.42 124.83,70.78 115.53,256.55 47.19,291.58" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="124.83,70.78 148.42,47.19 291.58,47.19 392.81,148.42 335.86,172.01 234.63,70.78" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="124.83,70.78 148.42,47.19 291.58,47.19 392.81,148.42 335.86,172.01 234.63,70.78" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="119.54,176.53 123.54,96.5 287.47,202.41 283.47,282.43" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="119.54,176.53 123.54,96.5 287.47,202.41 283.47,282.43" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+</svg></span><b>Hexagon to octagon</b> <span class="chip">Tie</span><span class="what">7 pieces, 2 turned over</span></a>
+<a class="card" href="6-10r.html" data-tip="Hexagon to decagon|8 pieces, 3 turned over|Best known: 8 pieces, 3 turned over|Smallest piece: 1.1% of the area"><span class="pic"><svg viewBox="0 0 440 423" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="130.72,124.82 225.15,253.83 240.66,275.01 153.16,211.43 45.0,211.43 71.04,131.3" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="165.92,45.0 240.66,275.01 130.72,124.82" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="165.92,45.0 240.66,275.01 130.72,124.82" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="361.58,314.3 274.08,377.87 165.92,377.87 78.42,314.3 45.0,211.43 153.16,211.43 119.73,314.3" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="71.04,131.3 78.42,108.57 165.92,45.0 130.72,124.82" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="153.16,211.43 240.66,275.01 165.92,45.0 274.08,45.0 293.41,59.05 267.63,182.47 341.36,248.38 164.55,306.53 131.78,277.23" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="267.63,182.47 293.41,59.05 361.58,108.57 395.0,211.43 373.62,277.23" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="164.55,306.53 341.36,248.38 373.62,277.23 361.58,314.3 173.24,314.3" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="164.55,306.53 341.36,248.38 373.62,277.23 361.58,314.3 173.24,314.3" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="119.73,314.3 131.78,277.23 173.24,314.3" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="119.73,314.3 131.78,277.23 173.24,314.3" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+</svg><svg viewBox="0 0 440 393" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="218.56,115.99 251.44,42.83 308.58,42.83 384.67,174.63 397.17,196.26 320.9,127.11" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="136.97,340.08 178.48,268.17 355.65,268.17" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="136.97,340.08 178.48,268.17 355.65,268.17" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="87.01,261.05 129.22,167.15 218.56,115.99 320.9,127.11 397.17,196.26 307.83,247.42 286.78,146.65" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="298.5,268.17 307.83,247.42 397.17,196.26 355.65,268.17" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="42.83,196.26 63.75,160.03 129.22,167.15 87.01,261.05 286.78,146.65 307.83,247.42 298.5,268.17 178.48,268.17 131.42,349.69" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="63.75,160.03 131.42,42.83 251.44,42.83 218.56,115.99 129.22,167.15" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,349.69 136.97,340.08 307.27,284.08 329.18,314.02 308.58,349.69" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="131.42,349.69 136.97,340.08 307.27,284.08 329.18,314.02 308.58,349.69" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="307.27,284.08 355.65,268.17 329.18,314.02" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="307.27,284.08 355.65,268.17 329.18,314.02" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+</svg></span><b>Hexagon to decagon</b> <span class="chip">Tie</span><span class="what">8 pieces, 3 turned over</span></a>
+<a class="card" href="7-8r.html" data-tip="Heptagon to octagon|10 pieces, 1 turned over|Best known: 10 pieces, 1 turned over|Smallest piece: 2.5% of the area"><span class="pic"><svg viewBox="0 0 440 431" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="284.12,76.22 149.15,87.27 142.75,81.83 220.0,44.63 360.63,112.36 342.8,190.51" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="149.15,87.27 254.93,78.61 284.12,76.22 196.49,179.46 61.53,190.51" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="207.54,314.43 260.55,359.42 163.61,359.42 185.27,332.26 98.64,332.26 44.63,264.54 61.53,190.51 196.49,179.46" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="255.17,293.75 342.8,190.51 342.8,190.51 304.24,359.42 260.55,359.42" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="196.49,179.46 284.12,76.22 342.8,190.51 255.17,293.75 260.55,359.42 207.54,314.43" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="196.49,179.46 284.12,76.22 342.8,190.51 255.17,293.75 260.55,359.42 207.54,314.43" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="298.05,386.57 333.69,230.4 379.71,195.95 395.37,264.54" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="333.69,230.4 360.63,112.36 379.71,195.95" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="141.95,386.57 163.61,359.42 304.24,359.42 298.05,386.57" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="98.64,332.26 185.27,332.26 141.95,386.57" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="61.53,190.51 79.37,112.36 142.75,81.83 149.15,87.27" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+</svg><svg viewBox="0 0 440 440" stroke-linejoin="round">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="2" stroke-opacity=".55"/></pattern></defs>
+<polygon points="47.19,148.42 172.67,200.4 273.9,99.16 282.78,99.16 245.96,182.0 86.27,223.61" fill="#e07a5f" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 190.35,291.58 269.69,370.92 291.58,392.81 148.42,392.81" fill="#81b29a" stroke="#fff" stroke-width="2"/>
+<polygon points="116.84,291.58 194.98,225.27 196.1,261.97 265.92,202.71 355.79,220.35 392.81,291.58 291.58,392.81 190.35,291.58" fill="#f2cc8f" stroke="#fff" stroke-width="2"/>
+<polygon points="308.34,129.06 343.56,99.16 392.81,148.42 392.81,291.58 392.81,291.58" fill="#3d85c6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,148.42 148.42,47.19 291.58,47.19 343.56,99.16 273.9,99.16 172.67,200.4" fill="#b07cc6" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,148.42 148.42,47.19 291.58,47.19 343.56,99.16 273.9,99.16 172.67,200.4" fill="url(#hatch)" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="56.06,291.58 86.27,223.61 245.96,182.0 116.84,291.58" fill="#e6a0c4" stroke="#fff" stroke-width="2"/>
+<polygon points="245.96,182.0 282.78,99.16 343.56,99.16" fill="#6cc5c0" stroke="#fff" stroke-width="2"/>
+<polygon points="194.98,225.27 308.34,129.06 321.92,155.19 196.1,261.97" fill="#c9a66b" stroke="#fff" stroke-width="2"/>
+<polygon points="265.92,202.71 321.92,155.19 355.79,220.35" fill="#9aa86c" stroke="#fff" stroke-width="2"/>
+<polygon points="47.19,291.58 47.19,148.42 86.27,223.61 56.06,291.58" fill="#d98b8b" stroke="#fff" stroke-width="2"/>
+</svg></span><b>Heptagon to octagon</b> <span class="chip">Tie</span><span class="what">10 pieces, 1 turned over</span></a>
+</div>
+<footer><a href="https://www.gavin-theobald.uk/HTML/Index.html">Gavin Theobald's Geometric Dissections</a><a href="https://jonathangun.github.io/packing-gallery/">Packing gallery</a><a href="https://github.com/JonathanGun/polygon-dissections">Source</a></footer>
+</main>
+<script>
+(() => {
+  if (matchMedia("(hover: none)").matches) return;
+  const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+  let timer, cur = null;
+  const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+  const show = el => {
+    tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8) + scrollX + "px";
+    tip.style.top = (r.bottom + h + 8 > innerHeight && r.top > h + 8 ? r.top - h - 8 : r.bottom + 8) + scrollY + "px"; tip.classList.add("on");
+  };
+  const on = e => { const el = e.target.closest?.("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 250); };
+  const off = e => { const el = e.target.closest?.("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+  for (const [a, f] of [["mouseover", on], ["mouseout", off], ["focusin", on], ["focusout", off]]) document.addEventListener(a, f);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+})();
+</script>
+</body>
+</html>
