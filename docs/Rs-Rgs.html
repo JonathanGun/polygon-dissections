@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver rectangle to golden rectangle · Polygon dissections</title>
+<style>:root{--fg:#1b1b1b;--muted:#6b6b6b;--line:#e6e6e6;--bg:#fdfdfc}
+@media (prefers-color-scheme: dark){:root{--fg:#e8e8e6;--muted:#9a9a97;--line:#2c2c2b;--bg:#151515}}
+body{margin:0 auto;max-width:980px;padding:2.5rem 1.25rem 3rem;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+h1{font-size:1.4rem;font-weight:600;margin:.2rem 0 .3rem} h2{font-size:1.05rem;font-weight:600;margin:2rem 0 .3rem} p{color:var(--muted);max-width:46rem;margin:.2rem 0 .7rem}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px} a:hover{text-decoration-color:currentColor} .back{font-size:.9rem}
+svg{background:#fff;border:1px solid var(--line);border-radius:6px;max-width:100%;height:auto}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start} 
+button{font:inherit;padding:.2rem .9rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);cursor:pointer}</style></head><body>
+<p class="back"><a href="./">Polygon dissections</a> · <a href="g-symmetric.html">Symmetric</a> · <a href="Rs-Rgs.pdf">PDF</a></p>
+<h1>Silver rectangle to golden rectangle, symmetric: 4 pieces, none turned over</h1>
+<p>Built with the methods of <a href="https://www.gavin-theobald.uk/HTML/Index.html">Gavin Theobald</a>.</p>
+<style>#an{display:block;width:min(100%,520px);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.7rem 0} .seg{display:inline-flex} .ctl button{min-height:2.5rem;padding:.3rem 1rem;border-color:var(--muted)}
+.seg button:first-child{border-radius:4px 0 0 4px} .seg button:last-child{border-radius:0 4px 4px 0;border-left:0} .seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ctl button:focus-visible,#t:focus-visible{outline:2px solid #3d85c6;outline-offset:2px} #t{flex:1 1 100%;max-width:520px;margin:0}</style>
+<svg id="an" viewBox="-0.788 -0.788 1.575 1.575" role="img" aria-label="Silver rectangle to Golden rectangle"><g transform="scale(1,-1)" stroke-linejoin="round"><g id="g" stroke="#fff" stroke-width="0.0061"></g><g id="ghost" fill="none" stroke="#111" stroke-width="0.0061" stroke-opacity="0"></g><circle r="0.0242" fill="#111" stroke="#fff" stroke-width="0.0121"/></g></svg>
+<div class="ctl"><span class="seg" role="group" aria-label="Shape"><button id="s0" aria-pressed="true">Silver rectangle</button><button id="s1" aria-pressed="false">Golden rectangle</button></span><button id="half">↺ Half turn</button><input id="t" type="range" min="0" max="1000" value="0" aria-label="Position"></div>
+<h2>The dissection</h2><p>Dot: centre of the half turn.</p><div class="row"><svg viewBox="0 0 440 337" width="440" height="337" stroke-linejoin="round">
+<polygon points="79.0,292.77 318.91,81.4 395.68,168.54 395.68,292.77" fill="#e07a5f" class="p" stroke="#fff" stroke-width="2"/>
+<polygon points="318.91,81.4 361.0,44.32 395.68,44.32 395.68,168.54" fill="#81b29a" class="p" stroke="#fff" stroke-width="2"/>
+<polygon points="44.32,292.77 44.32,168.54 121.09,255.69 79.0,292.77" fill="#81b29a" class="p" stroke="#fff" stroke-width="2"/>
+<polygon points="44.32,168.54 44.32,44.32 361.0,44.32 121.09,255.69" fill="#e07a5f" class="p" stroke="#fff" stroke-width="2"/>
+<polyline points="245.93,154.38 244.34,151.8 242.5,149.39 240.42,147.19 238.12,145.21 235.64,143.47 232.98,142.0 230.2,140.81 227.3,139.91 224.33,139.32 221.31,139.03 218.28,139.05 215.27,139.38 212.31,140.02 209.42,140.96 206.65,142.18 204.02,143.69 201.56,145.46 199.29,147.47 197.24,149.7" class="turn" fill="none" stroke="#fff" stroke-width="7"/>
+<polygon points="188.76,159.94 202.93,154.41 191.55,144.99" class="turn" fill="#fff" stroke="#fff" stroke-width="4"/>
+<polyline points="194.07,182.71 195.66,185.29 197.5,187.7 199.58,189.9 201.88,191.88 204.36,193.61 207.02,195.08 209.8,196.27 212.7,197.17 215.67,197.77 218.69,198.06 221.72,198.04 224.73,197.71 227.69,197.07 230.58,196.13 233.35,194.9 235.98,193.4 238.44,191.63 240.71,189.62 242.76,187.39" class="turn" fill="none" stroke="#fff" stroke-width="7"/>
+<polygon points="251.24,177.15 237.07,182.68 248.45,192.1" class="turn" fill="#fff" stroke="#fff" stroke-width="4"/>
+<polygon points="229.45,168.54 229.12,166.07 228.16,163.76 226.62,161.79 224.61,160.29 222.29,159.37 219.81,159.09 217.34,159.47 215.05,160.49 213.11,162.07 211.66,164.1 210.78,166.44 210.55,168.93 210.99,171.39 212.05,173.66 213.67,175.56 215.73,176.98 218.09,177.8 220.58,177.98 223.03,177.5 225.28,176.39 227.15,174.73 228.52,172.64 229.3,170.27" fill="#fff"/>
+<polyline points="245.93,154.38 244.34,151.8 242.5,149.39 240.42,147.19 238.12,145.21 235.64,143.47 232.98,142.0 230.2,140.81 227.3,139.91 224.33,139.32 221.31,139.03 218.28,139.05 215.27,139.38 212.31,140.02 209.42,140.96 206.65,142.18 204.02,143.69 201.56,145.46 199.29,147.47 197.24,149.7" class="turn" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="188.76,159.94 202.93,154.41 191.55,144.99" class="turn" fill="#111" stroke="#111" stroke-width="0"/>
+<polyline points="194.07,182.71 195.66,185.29 197.5,187.7 199.58,189.9 201.88,191.88 204.36,193.61 207.02,195.08 209.8,196.27 212.7,197.17 215.67,197.77 218.69,198.06 221.72,198.04 224.73,197.71 227.69,197.07 230.58,196.13 233.35,194.9 235.98,193.4 238.44,191.63 240.71,189.62 242.76,187.39" class="turn" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="251.24,177.15 237.07,182.68 248.45,192.1" class="turn" fill="#111" stroke="#111" stroke-width="0"/>
+<polygon points="225.91,168.54 225.7,167.0 225.1,165.55 224.14,164.32 222.88,163.39 221.43,162.81 219.88,162.64 218.33,162.87 216.91,163.51 215.7,164.5 214.78,165.77 214.24,167.23 214.1,168.79 214.37,170.33 215.03,171.74 216.04,172.93 217.33,173.82 218.8,174.33 220.36,174.44 221.9,174.14 223.3,173.45 224.47,172.41 225.33,171.11 225.81,169.62" fill="#111"/>
+</svg><svg viewBox="0 0 440 304" width="440" height="304" stroke-linejoin="round">
+<polygon points="95.13,41.98 398.02,41.98 398.02,152.0 320.22,240.3" fill="#e07a5f" class="p" stroke="#fff" stroke-width="2"/>
+<polygon points="41.98,41.98 95.13,41.98 119.78,63.71 41.98,152.0" fill="#81b29a" class="p" stroke="#fff" stroke-width="2"/>
+<polygon points="320.22,240.3 398.02,152.0 398.02,262.02 344.87,262.02" fill="#81b29a" class="p" stroke="#fff" stroke-width="2"/>
+<polygon points="41.98,152.0 119.78,63.71 344.87,262.02 41.98,262.02" fill="#e07a5f" class="p" stroke="#fff" stroke-width="2"/>
+<polyline points="244.56,138.59 243.06,136.14 241.31,133.86 239.34,131.77 237.17,129.9 234.81,128.25 232.3,126.86 229.66,125.73 226.92,124.88 224.1,124.32 221.24,124.04 218.37,124.06 215.52,124.38 212.71,124.98 209.98,125.87 207.36,127.03 204.87,128.46 202.53,130.13 200.38,132.04 198.44,134.15" class="turn" fill="none" stroke="#fff" stroke-width="7"/>
+<polygon points="190.41,143.85 203.83,138.62 193.05,129.69" class="turn" fill="#fff" stroke="#fff" stroke-width="4"/>
+<polyline points="195.44,165.42 196.94,167.87 198.69,170.15 200.66,172.24 202.83,174.11 205.19,175.75 207.7,177.15 210.34,178.27 213.08,179.13 215.9,179.69 218.76,179.97 221.63,179.95 224.48,179.63 227.29,179.03 230.02,178.14 232.64,176.98 235.13,175.55 237.47,173.87 239.62,171.97 241.56,169.85" class="turn" fill="none" stroke="#fff" stroke-width="7"/>
+<polygon points="249.59,160.15 236.17,165.39 246.95,174.32" class="turn" fill="#fff" stroke="#fff" stroke-width="4"/>
+<polygon points="228.96,152.0 228.64,149.66 227.73,147.47 226.27,145.61 224.37,144.19 222.17,143.31 219.82,143.05 217.48,143.41 215.31,144.37 213.47,145.87 212.09,147.79 211.27,150.01 211.05,152.37 211.46,154.7 212.47,156.85 214.0,158.65 215.95,159.99 218.19,160.78 220.55,160.94 222.87,160.49 225.0,159.44 226.77,157.87 228.07,155.89 228.81,153.64" fill="#fff"/>
+<polyline points="244.56,138.59 243.06,136.14 241.31,133.86 239.34,131.77 237.17,129.9 234.81,128.25 232.3,126.86 229.66,125.73 226.92,124.88 224.1,124.32 221.24,124.04 218.37,124.06 215.52,124.38 212.71,124.98 209.98,125.87 207.36,127.03 204.87,128.46 202.53,130.13 200.38,132.04 198.44,134.15" class="turn" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="190.41,143.85 203.83,138.62 193.05,129.69" class="turn" fill="#111" stroke="#111" stroke-width="0"/>
+<polyline points="195.44,165.42 196.94,167.87 198.69,170.15 200.66,172.24 202.83,174.11 205.19,175.75 207.7,177.15 210.34,178.27 213.08,179.13 215.9,179.69 218.76,179.97 221.63,179.95 224.48,179.63 227.29,179.03 230.02,178.14 232.64,176.98 235.13,175.55 237.47,173.87 239.62,171.97 241.56,169.85" class="turn" fill="none" stroke="#111" stroke-width="2.5"/>
+<polygon points="249.59,160.15 236.17,165.39 246.95,174.32" class="turn" fill="#111" stroke="#111" stroke-width="0"/>
+<polygon points="225.6,152.0 225.4,150.54 224.83,149.17 223.92,148.01 222.73,147.12 221.36,146.57 219.89,146.41 218.42,146.63 217.07,147.23 215.92,148.17 215.06,149.37 214.54,150.76 214.41,152.23 214.66,153.69 215.29,155.03 216.25,156.16 217.47,157.0 218.87,157.49 220.34,157.59 221.8,157.31 223.12,156.65 224.23,155.67 225.04,154.43 225.5,153.02" fill="#111"/>
+</svg></div>
+<script>
+const P=[{"pts":[[-0.67249,-0.25594],[0.13948,0.45944],[0.39933,0.16451],[0.39933,-0.25594]],"a":[0.19527,-0.16451],"b":[0.22763,0.14055],"th":-0.7222464162490044,"flip":false,"col":"#e07a5f","d":0.0},{"pts":[[0.67249,0.25594],[-0.13948,-0.45944],[-0.39933,-0.16451],[-0.39933,0.25594]],"a":[-0.19527,0.16451],"b":[-0.22763,-0.14055],"th":-0.7222464162490044,"flip":false,"col":"#e07a5f","d":0.0},{"pts":[[-0.16858,0.03982],[-0.02612,0.16533],[0.09127,0.16533],[0.09127,-0.25512]],"a":[0.50334,0.25512],"b":[-0.53584,0.25175],"th":-0.7222464162490044,"flip":false,"col":"#81b29a","d":0.5},{"pts":[[0.16858,-0.03982],[0.02612,-0.16533],[-0.09127,-0.16533],[-0.09127,0.25512]],"a":[-0.50334,-0.25512],"b":[0.53584,-0.25175],"th":-0.7222464162490044,"flip":false,"col":"#81b29a","d":0.5}],$=i=>document.getElementById(i),g=$("g"),gh=$("ghost"),sl=$("t"),hb=$("half"),mb=$("mirror"),ax=null,ln=[...document.querySelectorAll("#an line")],B=[$("s0"),$("s1")];
+const mk=(p,to)=>{const e=document.createElementNS("http://www.w3.org/2000/svg","polygon");e.setAttribute("points",p.pts.map(q=>q.join(",")).join(" "));to.appendChild(e);return e;};
+const els=P.map(p=>{const e=mk(p,g);e.setAttribute("fill",p.col);return e;}),gs=P.map(p=>mk(p,gh));
+const ease=s=>s<.5?4*s*s*s:1-(-2*s+2)**3/2,cl=s=>Math.min(1,Math.max(0,s));
+let u=0,goal=0,spin=0,last=0,run=false,wait=0,line=1,w=null;   // u: 0 = first shape, 1 = second; spin: 0..1 of a half turn, or of a flip over the mirror at angle w
+function draw(){P.forEach((p,k)=>{const s=ease(cl(u*1.5-p.d)),m=`translate(${p.a[0]+s*(p.b[0]-p.a[0])} ${p.a[1]+s*(p.b[1]-p.a[1])}) rotate(${s*p.th*180/Math.PI}) scale(1 ${p.flip?Math.cos(Math.PI*s):1})`;els[k].setAttribute("transform",m);gs[k].setAttribute("transform",m);});
+g.setAttribute("transform",w===null||!spin?`rotate(${180*ease(spin)})`:`rotate(${w}) scale(1 ${Math.cos(Math.PI*ease(spin))}) rotate(${-w})`);ln.forEach(l=>l.setAttribute("visibility",u===+l.dataset.u?"visible":"hidden"));gh.setAttribute("stroke-opacity",.6*Math.min(1,8*spin,8*(1-spin)));sl.value=u*1000;B.forEach((b,i)=>b.setAttribute("aria-pressed",goal===i));}
+function tick(n){const dt=Math.min(50,n-last)/1000;last=n;
+if(spin>0){spin+=dt/2.2;if(spin>=1)spin=0;}else if(u!==goal){const d=dt/2.8;u=Math.abs(goal-u)<=d?goal:u+Math.sign(goal-u)*d;}
+if(wait&&u===goal&&!spin){wait=0;line^=1;w=ax[u][line];spin=1e-6;}
+draw();run=spin>0||u!==goal;if(run)requestAnimationFrame(tick);}
+function go(){if(!run){run=true;last=performance.now();requestAnimationFrame(tick);}}
+let auto=setTimeout(()=>{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){goal=1;go();}},900);
+const to=k=>{clearTimeout(auto);wait=0;goal=k;draw();go();};
+B.forEach((b,i)=>b.onclick=()=>to(i));$("an").onclick=()=>to(1-Math.round(goal));
+sl.oninput=()=>{clearTimeout(auto);spin=wait=0;u=goal=sl.value/1000;draw();};
+if(hb)hb.onclick=()=>{clearTimeout(auto);if(!spin){w=null;spin=1e-6;}go();};
+if(mb)mb.onclick=()=>{clearTimeout(auto);if(!spin){goal=Math.round(goal===u?u:goal);wait=1;}go();};
+draw();
+</script>
+</body></html>
