@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/polygon-dissections/changelog.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<title>Changelog · Polygon dissections</title>
+<meta name="description" content="What is new on this site.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  h2.who { font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: inherit; margin-bottom: 0; scroll-margin-top: 1rem; }
+  h2.who + p { margin: 0; color: var(--muted); }
+  ul { margin: 0; padding-left: 1.1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.4rem 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  @media (max-width: 34rem) { .grid, .grid.big { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; } }
+  .card { text-decoration: none; font-size: .9rem; line-height: 1.4; }
+  .card b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  .card:hover b { text-decoration-color: currentColor; }
+  .pic { display: flex; gap: 4%; align-items: center; justify-content: center; aspect-ratio: 2; padding: 3%; margin-bottom: .45rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .pic svg { width: 48%; height: 100%; display: block; }
+  .what { display: block; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .chip { font-size: .72rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .05rem .5rem; margin-left: .3rem; white-space: nowrap; }
+  .chip.better, .chip.first { color: var(--fg); border-color: currentColor; }
+  .chip.worse { opacity: .6; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45; color: #fff; background: rgba(20,20,20,.85); border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Polygon dissections</a>
+<h1>Changelog</h1>
+<p class="lede">What is new on this site.</p>
+<h2>30 December 2026</h2>
+<ul><li>Added five symmetric dissections drawn by Gavin Theobald: <a href="4-12o2s.html">square to dodecagram {12/2}</a>, <a href="4-12o3s.html">square to dodecagram {12/3}</a>, <a href="6-12o2s.html">hexagon to dodecagram {12/2}</a>, <a href="7-14s.html">heptagon to tetradecagon</a> and <a href="8-16o2s.html">octagon to hexadecagram {16/2}</a>.</li><li>Improved symmetric <a href="4-8s.html">square to octagon</a> and added symmetric <a href="6-12s.html">hexagon to dodecagon</a>.</li><li>Added contributors and changelog.</li></ul>
+<h2>28 December 2026</h2>
+<ul><li>Added 50 symmetric dissections.</li><li>Added interactive pictures.</li></ul>
+<h2>27 December 2026</h2>
+<ul><li>Added locked <a href="6-8k.html">hexagon to octagon</a>, <a href="4-8k.html">square to octagon</a>, <a href="4-10k.html">square to decagon</a> and <a href="6-10k.html">hexagon to decagon</a>.</li><li>Added the first symmetric dissections.</li></ul>
+<h2>26 December 2026</h2>
+<ul><li>Improved <a href="4-6r.html">square to hexagon</a>, <a href="5-7r.html">pentagon to heptagon</a> and <a href="6-7r.html">hexagon to heptagon</a>: no piece turned over.</li></ul>
+<h2>25 December 2026</h2>
+<ul><li>Added <a href="6-10h.html">hexagon to 10 hexagons</a>, <a href="6-11h.html">hexagon to 11 hexagons</a>, <a href="6-14h.html">hexagon to 14 hexagons</a> and <a href="6-15h.html">hexagon to 15 hexagons</a>.</li><li>Added <a href="5-12.html">pentagon to dodecagon</a>, <a href="5-8o3.html">octagram {8/3} to pentagon</a> and <a href="7-Rs.html">heptagon to silver rectangle</a>.</li><li>Added <a href="3-5.html">triangle to pentagon</a>, <a href="3-12.html">triangle to dodecagon</a>, <a href="4-5.html">square to pentagon</a> and <a href="5-10.html">pentagon to decagon</a>.</li><li>Improved <a href="6-8t.html">hexagon to 8 triangles</a>, <a href="6-12t.html">hexagon to 12 triangles</a> and <a href="6-14t.html">hexagon to 14 triangles</a>.</li></ul>
+<h2>24 December 2026</h2>
+<ul><li>Added <a href="3-14.html">triangle to 14 triangles</a> and <a href="3-15.html">triangle to 15 triangles</a>.</li><li>Added <a href="6-9t.html">hexagon to 9 triangles</a>, <a href="6-10t.html">hexagon to 10 triangles</a>, <a href="6-11t.html">hexagon to 11 triangles</a>, <a href="6-13t.html">hexagon to 13 triangles</a>, <a href="6-15t.html">hexagon to 15 triangles</a> and <a href="6-16t.html">hexagon to 16 triangles</a>.</li></ul>
+<h2>23 December 2026</h2>
+<ul><li>Improved <a href="9-12.html">enneagon to dodecagon</a>.</li></ul>
+<h2>22 December 2026</h2>
+<ul><li>Site started.</li></ul>
+<footer><a href="contributors.html">Contributors</a><a href="changelog.html">Changelog</a><a href="https://www.gavin-theobald.uk/HTML/Index.html">Gavin Theobald's Geometric Dissections</a><a href="https://jonathangun.github.io/packing-gallery/">Packing gallery</a><a href="https://github.com/JonathanGun/polygon-dissections">Source</a></footer>
+</main>
+<script>
+(() => {
+  if (matchMedia("(hover: none)").matches) return;
+  const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+  let timer, cur = null;
+  const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+  const show = el => {
+    tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8) + scrollX + "px";
+    tip.style.top = (r.bottom + h + 8 > innerHeight && r.top > h + 8 ? r.top - h - 8 : r.bottom + 8) + scrollY + "px"; tip.classList.add("on");
+  };
+  const on = e => { const el = e.target.closest?.("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 250); };
+  const off = e => { const el = e.target.closest?.("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+  for (const [a, f] of [["mouseover", on], ["mouseout", off], ["focusin", on], ["focusout", off]]) document.addEventListener(a, f);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+})();
+(() => {      // hovering a card rearranges its pieces: the turn and shift of each piece are read off the two still pictures
+  if (matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
+  const NS = "http://www.w3.org/2000/svg", ease = s => s < .5 ? 4 * s ** 3 : 1 - (2 - 2 * s) ** 3 / 2;
+  const area = q => q.reduce((s, [x, y], i) => { const [u, v] = q[(i + 1) % q.length]; return s + x * v - u * y; }, 0) / 2;
+  const read = svg => {
+    const Q = [...svg.querySelectorAll(".p")].map(e => [e.getAttribute("fill"), e.getAttribute("points").split(" ").map(p => p.split(",").map(Number))]);
+    const s = Math.sqrt(Q.reduce((t, [, q]) => t + Math.abs(area(q)), 0)), X = Q.flatMap(([, q]) => q.map(p => p[0])), Y = Q.flatMap(([, q]) => q.map(p => p[1]));
+    const m = [(Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2];
+    return { w: (Math.max(...X) - Math.min(...X)) / s, h: (Math.max(...Y) - Math.min(...Y)) / s, Q: Q.map(([c, q]) => [c, q.map(p => [(p[0] - m[0]) / s, (p[1] - m[1]) / s])]) };
+  };
+  const mean = q => [0, 1].map(k => q.reduce((s, p) => s + p[k], 0) / q.length);
+  let cur = null, stop = () => {};
+  const start = card => {
+    const pic = card.querySelector(".pic"), stills = [...pic.children], [A, B] = stills.map(read); if (!B) return;
+    const w = Math.max(A.w, B.w) + .1, h = Math.max(A.h, B.h) + .1, svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `${-w / 2} ${-h / 2} ${w} ${h}`); svg.style.width = "100%"; svg.setAttribute("stroke-linejoin", "round");
+    const P = A.Q.map(([c, q], i) => {
+      const r = B.Q[i][1], f = area(q) * area(r) < 0 ? -1 : 1, a = mean(q), b = mean(r); let x = 0, y = 0;
+      const L = q.map(p => [p[0] - a[0], p[1] - a[1]]); L.forEach(([u, v], k) => { const s = r[k][0] - b[0], t = r[k][1] - b[1]; v *= f; x += u * s + v * t; y += u * t - v * s; });
+      const e = document.createElementNS(NS, "polygon"); e.setAttribute("points", L.map(p => p.join()).join(" ")); e.setAttribute("fill", c); e.setAttribute("stroke", "#fff"); e.setAttribute("stroke-width", .012); svg.append(e); return { e, a, b, f, t: Math.atan2(y, x) * 180 / Math.PI };
+    });
+    const draw = s => P.forEach(p => p.e.setAttribute("transform", `translate(${p.a[0] + s * (p.b[0] - p.a[0])} ${p.a[1] + s * (p.b[1] - p.a[1])}) rotate(${s * p.t}) scale(1 ${p.f < 0 ? Math.cos(Math.PI * s) : 1})`));
+    let id, t0 = null; const tick = n => { t0 ??= n; const s = Math.min(1, Math.max(0, (n - t0 - 250) / 1700)); draw(ease(s)); if (s < 1) id = requestAnimationFrame(tick); };
+    draw(0); pic.replaceChildren(svg); id = requestAnimationFrame(tick);
+    stop = () => { cancelAnimationFrame(id); pic.replaceChildren(...stills); stop = () => {}; };
+  };
+  const on = e => { const el = e.target.closest?.(".card"); if (el && el !== cur) { stop(); cur = el; start(el); } };
+  const off = e => { if (cur && !cur.contains(e.relatedTarget)) { stop(); cur = null; } };
+  for (const [a, f] of [["mouseover", on], ["mouseout", off], ["focusin", on], ["focusout", off]]) document.addEventListener(a, f);
+})();
+</script>
+</body>
+</html>

@@ -10,14 +10,14 @@ svg{background:#fff;border:1px solid var(--line);border-radius:6px;max-width:100
 button{font:inherit;padding:.2rem .9rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);cursor:pointer}</style></head><body>
 <p class="back"><a href="./">Polygon dissections</a> · <a href="g-symmetric.html">Symmetric</a> · <a href="4-8s.pdf">PDF</a></p>
 <h1>Square to octagon, symmetric: 5 pieces, none turned over</h1>
-<p>Built with the methods of <a href="https://www.gavin-theobald.uk/HTML/Index.html">Gavin Theobald</a>.</p>
+<p>Layout from a <a href="contributors.html#persian-manuscript">Persian manuscript</a>, drawn by <a href="contributors.html#gavin-theobald">Gavin Theobald</a>.</p>
 <style>#an{display:block;width:min(100%,520px);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .ctl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.7rem 0} .seg{display:inline-flex} .ctl button{min-height:2.5rem;padding:.3rem 1rem;border-color:var(--muted)}
 .seg button:first-child{border-radius:4px 0 0 4px} .seg button:last-child{border-radius:0 4px 4px 0;border-left:0} .seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .ctl button:focus-visible,#t:focus-visible{outline:2px solid #3d85c6;outline-offset:2px} #t{flex:1 1 100%;max-width:520px;margin:0}</style>
 <svg id="an" viewBox="-0.747 -0.747 1.494 1.494" role="img" aria-label="Square to Octagon"><g transform="scale(1,-1)" stroke-linejoin="round"><g id="g" stroke="#fff" stroke-width="0.0057"></g><g id="ghost" fill="none" stroke="#111" stroke-width="0.0057" stroke-opacity="0"></g><circle r="0.0230" fill="#111" stroke="#fff" stroke-width="0.0115"/></g></svg>
 <div class="ctl"><span class="seg" role="group" aria-label="Shape"><button id="s0" aria-pressed="true">Square</button><button id="s1" aria-pressed="false">Octagon</button></span><button id="half">↺ Half turn</button><input id="t" type="range" min="0" max="1000" value="0" aria-label="Position"></div>
-<h2>The dissection</h2><p>Dot: centre of the half turn. Layout from a Persian manuscript, about 1300.</p><div class="row"><svg viewBox="0 0 440 440" width="440" height="440" stroke-linejoin="round">
+<h2>The dissection</h2><p>Dot: centre of the quarter turn.</p><div class="row"><svg viewBox="0 0 440 440" width="440" height="440" stroke-linejoin="round">
 <polygon points="319.13,265.11 265.11,120.87 120.87,174.89 174.89,319.13" fill="#e07a5f" class="p" stroke="#fff" stroke-width="2"/>
 <polygon points="389.23,389.23 389.23,297.02 319.13,265.11 174.89,319.13 142.98,389.23" fill="#81b29a" class="p" stroke="#fff" stroke-width="2"/>
 <polygon points="389.23,297.02 389.23,50.77 297.02,50.77 265.11,120.87 319.13,265.11" fill="#f2cc8f" class="p" stroke="#fff" stroke-width="2"/>
